@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MENU DEL GIORNO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Montserrat', 'Segoe UI', Helvetica, Arial, sans-serif; 
+            background-color: #f4f7f6; 
+            color: #000; 
+            margin: 0; 
+            padding: 15px; 
+        }
+        
+        .excel-table { 
+            max-width: 700px; 
+            margin: 0 auto; 
+            background: white; 
+            border-collapse: collapse;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        /* Intestazione Principale: Titolo centrato e Data Sotto centrata */
+        .excel-header-main {
+            background-color: #107c41; 
+            color: white;
+            padding: 18px;
+            border: 1px solid #107c41;
+            text-align: center; /* Centra tutto il contenuto */
+        }
+        
+        .header-container {
+            display: flex;
+            flex-direction: column; /* Dispone gli elementi in verticale (Titolo sopra, data sotto) */
+            align-items: center;
+            gap: 8px;
+        }
+
+        .main-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .date-display {
+            font-size: 1.1em;
+            font-weight: 600;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* Sezioni/Portate (Primi, Secondi...) - Testo reso più grande */
+        .excel-section-row {
+            background-color: #e1dfdd;
+            font-weight: 700;
+            font-size: 1.25em; /* Aumentato per differenziarlo nettamente dai piatti */
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .excel-section-row td {
+            padding: 12px 14px;
+            border: 1px solid #a19f9d;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Righe dei piatti */
+        .excel-row td {
+            border: 1px solid #d2d0ce;
+            padding: 0;
+            vertical-align: middle;
+        }
+
+        /* Input piatti */
+        .excel-cell {
+            width: 100%;
+            box-sizing: border-box;
+            border: none;
+            padding: 10px 14px;
+            font-size: 1.05em; /* Mantenuto leggermente più piccolo rispetto alle portate */
+            font-family: 'Montserrat', sans-serif;
+            background: transparent;
+            text-transform: uppercase; 
+            font-weight: 400;
+        }
+        .excel-cell:focus {
+            outline: 2px solid #107c41; 
+            background-color: #f3f9f5;
+        }
+
+        /* Pulsante di Stampa */
+        .print-btn { 
+            display: block; 
+            width: 100%; 
+            max-width: 700px;
+            margin: 0 auto 15px auto;
+            background-color: #107c41; 
+            color: white; 
+            border: none; 
+            padding: 14px; 
+            font-size: 1.1em; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .print-btn:hover { background-color: #0b592e; }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm; 
+            }
+            .print-btn { display: none !important; }
+            body { background-color: white; padding: 0; }
+            .excel-table { 
+                box-shadow: none; 
+                width: 100%; 
+                max-width: 100%; 
+                page-break-inside: avoid; 
+            }
+            .excel-cell { border: none !important; background: transparent !important; }
+            .date-display { background-color: transparent !important; color: white !important; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Stampa Menu su A4</button>
+
+    <table class="excel-table">
+        <!-- Titolo Principale Centrato con Data Sotto -->
+        <tr>
+            <td class="excel-header-main">
+                <div class="header-container">
+                    <span class="main-title">MENU DEL GIORNO</span>
+                    <span class="date-display" id="current-date">--/--/----</span>
+                </div>
+            </td>
+        </tr>
+
+        <!-- PRIMI PIATTI -->
+        <tr class="excel-section-row">
+            <td><span>Primi Piatti</span> <span>€ 6.90</span></td>
+        </tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value="PASTA TONNO E POMODORINI"></td></tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value="RISO NERO TONNO E ZUCCHINE"></td></tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value="LASAGNE ALLA BOLOGNESE"></td></tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value="GRAMIGNA AL RAGU DI SALSICCIA"></td></tr>
+
+        <!-- SECONDI CARNE -->
+        <tr class="excel-section-row">
+            <td><span>Secondi Carne</span> <span>€ 7.90</span></td>
+        </tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value="FRITTATA SOFFICE DI ZUCCHINE"></td></tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value="COSCIA DI POLLO CAMPESE"></td></tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value="ALETTE DI POLLO ARROSTO"></td></tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value=""></td></tr>
+        
+        <!-- SECONDI PESCE -->
+        <tr class="excel-section-row">
+            <td><span>Secondi Pesce</span> <span>€ 8.90</span></td>
+        </tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value="FILETTO DI PERSICO GRIGLIATO"></td></tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value="FILETTO DI SALMONE ALLA GRIGLIA"></td></tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value="SPIEDONI GRATINATI"></td></tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value=""></td></tr>
+
+        <!-- CONTORNI -->
+        <tr class="excel-section-row">
+            <td><span>Contorni</span> <span>€ 3.50</span></td>
+        </tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value="SPICCHI DI ZUCCA AL FORNO"></td></tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value="VERDURE MISTE GRATINATE"></td></tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value="VERDURE SALTATE"></td></tr>
+        <tr class="excel-row"><td><input type="text" class="excel-cell" value="PATATE ARROSTO"></td></tr>
+    </table>
+
+    <script>
+        const today = new Date();
+        const day = String(today.getDate()).padStart(2, '0');
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const year = today.getFullYear();
+        
+        document.getElementById('current-date').innerText = `${day}/${month}/${year}`;
+    </script>
+
+</body>
+</html>
